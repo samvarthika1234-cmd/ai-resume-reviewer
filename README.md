@@ -1,77 +1,110 @@
-# 📝 Project 05 — Resume Reviewer
+🤖 AI Resume Reviewer using Ollama & Llama 3.2
 
-> Upload your PDF resume and get instant, structured feedback from an AI acting as a senior recruiter. No more guessing if your resume is ATS-friendly!
-
----
-
-## 🤔 What does this app do?
-
-1. You upload your **PDF resume**
-2. PyPDF2 extracts the text from every page
-3. The AI (acting as a senior recruiter) evaluates it for:
-   - 📖 Clarity & readability
-   - 🎯 Impact (achievements vs. just listing duties)
-   - 🤖 ATS compatibility (keywords, formatting)
-4. You get back a structured report: score, strengths, improvements, rewrite tip
+«Upload your PDF resume and receive AI-powered recruiter feedback instantly. The application analyzes your resume for ATS compatibility, strengths, improvements, and role-specific recommendations.»
 
 ---
 
-## 🧠 Concepts you'll learn
+🚀 Features
 
-| Concept | What it means |
-|---|---|
-| **PyPDF2** | Python library to extract text from PDF files |
-| **Pydantic model** | Defines the exact shape of the AI's response |
-| **PydanticOutputParser** | Parses the LLM's text output into a Python object |
-| **Persona prompting** | Telling the LLM to act as a specific expert |
-| **st.metric / st.success / st.warning** | Streamlit display components |
+- 📄 Upload PDF resumes
+- 🤖 AI-powered resume analysis using Llama 3.2
+- ⭐ Overall Resume Score
+- 📊 ATS Match Score
+- ✅ Resume Strengths Identification
+- 🔧 Suggestions for Improvement
+- 📌 Role-Specific Missing Skills Detection
+- ✍️ Resume Rewrite Recommendations
 
 ---
 
-## 📁 Files
+🛠️ Technologies Used
 
-```
+- Python
+- Streamlit
+- Ollama
+- Llama 3.2
+- PyPDF2
+- LangChain
+- Pydantic
+
+---
+
+🧠 How it Works
+
+1. User uploads a PDF resume.
+2. Resume text is extracted using PyPDF2.
+3. User enters a target job role or complete job description.
+4. Llama 3.2 analyzes the resume against the given role.
+5. The application displays:
+   - Resume Score
+   - ATS Match Score
+   - Strengths
+   - Areas to Improve
+   - Missing Skills
+   - Rewrite Tips
+
+---
+
+📁 Project Structure
+
 resume-reviewer/
-├── app.py          ← Streamlit UI (PDF upload + feedback display)
-├── reviewer.py     ← PDF extraction + prompt + LLM call
-└── requirements.txt
-```
+│
+├── app.py
+├── reviewer.py
+├── requirements.txt
+└── README.md
 
 ---
 
-## 🚀 How to run
+🚀 Run Locally
 
-```bash
 pip install -r requirements.txt
-export OPENAI_API_KEY=sk-...
 streamlit run app.py
-```
+
+Make sure Ollama is installed and running:
+
+ollama run llama3.2
 
 ---
 
-## 🗺️ How the code flows
+📸 Application Screenshots
 
-```
-User uploads PDF
-       ↓
-reviewer.py: review_resume(pdf_path)
-   ├── extract_text_from_pdf() → raw text string
-   ├── Build PromptTemplate with resume text + format_instructions
-   ├── Call ChatOpenAI
-   └── Parse response → ResumeFeedback object
-       ↓
-app.py displays:
-   ├── st.metric → score out of 10
-   ├── st.success → each strength (green)
-   ├── st.warning → each improvement (yellow)
-   └── st.info → rewrite tip (blue)
-```
+Home Page
+
+(Add screenshot here)
+
+Resume Upload Page
+
+(Add screenshot here)
+
+Analysis Results
+
+(Add screenshot here)
 
 ---
 
-## 💡 Tips for beginners
+📚 Concepts Learned
 
-- Make sure your PDF is **text-based** (not a scanned image) — PyPDF2 can't read images
-- Try uploading a simple 1-page resume first
-- The `ResumeFeedback` Pydantic class in `reviewer.py` is the schema — try adding a new field!
-- Experiment with the prompt: change the recruiter's focus (e.g. "evaluate for a software engineer role")
+- Large Language Models (LLMs)
+- Prompt Engineering
+- Resume Parsing
+- ATS Evaluation
+- PDF Text Extraction
+- Streamlit UI Development
+- LangChain Integration
+
+---
+
+🔮 Future Enhancements
+
+- Support DOCX resumes
+- Resume Keyword Highlighting
+- Download Analysis Report as PDF
+- Resume-Job Matching Percentage
+- Multi-language Support
+
+---
+
+👩‍💻 Author
+
+Samvarthika Munimadugu
